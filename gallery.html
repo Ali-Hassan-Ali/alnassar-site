@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>معرض الصور — مؤسسة ديوانية النصار</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="lic">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <span>مؤسسة أهلية مرخّصة — رقم الترخيص <b class="num">1100537300</b></span>
+    </div>
+    <nav>
+      <a href="contact.html">تواصل معنا</a>
+      <a href="knowledge.html#policies">السياسات واللوائح</a>
+      <a href="#" class="lang">EN</a>
+    </nav>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <img src="assets/feather.png" alt="">
+      <div class="t"><strong>ديوانية النصار</strong><span>للتوعية والتمكين التنموي</span></div>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="index.html">الرئيسية</a>
+      <a href="about.html">من نحن</a>
+      <a href="index.html#fields">مجالات العمل</a>
+      <a href="events.html">اللقاءات والمبادرات</a>
+      <a href="gallery.html" class="on">معرض الصور</a>
+      <div class="dd">
+        <button type="button">مركز المعرفة
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="panel">
+          <a href="knowledge.html#reports">التقارير</a>
+          <a href="knowledge.html#policies">السياسات واللوائح</a>
+          <a href="knowledge.html#guides">الأدلة</a>
+        </div>
+      </div>
+      <a href="index.html#partners">شركاؤنا</a>
+    </nav>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a href="contact.html" class="btn btn-primary cta-top" style="padding:11px 20px">كن شريكًا</a>
+      <button class="burger" type="button" aria-label="القائمة" onclick="document.getElementById('menu').classList.toggle('open')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A2316" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="page-head">
+  <img class="heritage" src="assets/heritage.jpg" alt="">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">الرئيسية</a><span>معرض الصور</span></div>
+    <h1>معرض الصور</h1>
+    <p>من مجالس الديوانية ولقاءاتها ومقرها في حوطة سدير. اضغط على أي صورة لعرضها كاملة.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="filterbar"><div class="chips" id="chips"><button type="button" class="chip on" aria-pressed="true" data-f="all">الكل</button><button type="button" class="chip" aria-pressed="false" data-f="meet">اللقاءات</button><button type="button" class="chip" aria-pressed="false" data-f="community">المبادرات والمناسبات</button><button type="button" class="chip" aria-pressed="false" data-f="place">المقر</button></div></div>
+    <div class="gallery full">
+      <figure class="w2 h2" data-c="meet"><button type="button"><img src="assets/g4.jpg" alt="المجلس الرئيس في إحدى الأمسيات" loading="lazy"><figcaption>المجلس الرئيس في إحدى الأمسيات</figcaption></button></figure>
+      <figure data-c="meet"><button type="button"><img src="assets/talk-1.jpg" alt="لقاء حواري" loading="lazy"><figcaption>لقاء حواري</figcaption></button></figure>
+      <figure data-c="place"><button type="button"><img src="assets/door.jpg" alt="مدخل مقر الديوانية" loading="lazy"><figcaption>مدخل مقر الديوانية</figcaption></button></figure>
+      <figure data-c="meet"><button type="button"><img src="assets/g2.jpg" alt="مداخلات الحضور" loading="lazy"><figcaption>مداخلات الحضور</figcaption></button></figure>
+      <figure data-c="place"><button type="button"><img src="assets/awards.jpg" alt="دروع وشهادات تقدير" loading="lazy"><figcaption>دروع وشهادات تقدير</figcaption></button></figure>
+      <figure class="w2" data-c="community"><button type="button"><img src="assets/scouts.jpg" alt="رواد العمل الكشفي، ١٤٣٩هـ" loading="lazy"><figcaption>رواد العمل الكشفي، ١٤٣٩هـ</figcaption></button></figure>
+      <figure data-c="meet"><button type="button"><img src="assets/g3.jpg" alt="تقديم أحد اللقاءات" loading="lazy"><figcaption>تقديم أحد اللقاءات</figcaption></button></figure>
+      <figure data-c="meet"><button type="button"><img src="assets/g6.jpg" alt="حوار مفتوح" loading="lazy"><figcaption>حوار مفتوح</figcaption></button></figure>
+      <figure data-c="place"><button type="button"><img src="assets/garden.jpg" alt="فناء الديوانية" loading="lazy"><figcaption>فناء الديوانية</figcaption></button></figure>
+      <figure data-c="community"><button type="button"><img src="assets/club.jpg" alt="الاحتفاء بنادي نجد" loading="lazy"><figcaption>الاحتفاء بنادي نجد</figcaption></button></figure>
+      <figure class="w2 h2" data-c="place"><button type="button"><img src="assets/majlis.jpg" alt="المجلس قبل اللقاء" loading="lazy"><figcaption>المجلس قبل اللقاء</figcaption></button></figure>
+      <figure data-c="meet"><button type="button"><img src="assets/culture.jpg" alt="لقاء حواري في المجلس" loading="lazy"><figcaption>لقاء حواري في المجلس</figcaption></button></figure>
+      <figure data-c="community"><button type="button"><img src="assets/photo-group.jpg" alt="معرض التصوير الضوئي" loading="lazy"><figcaption>معرض التصوير الضوئي</figcaption></button></figure>
+      <figure class="w2" data-c="community"><button type="button"><img src="assets/security.jpg" alt="اجتماع القيادات الأمنية في محافظات منطقة الرياض" loading="lazy"><figcaption>اجتماع القيادات الأمنية في محافظات منطقة الرياض</figcaption></button></figure>
+      <figure data-c="meet"><button type="button"><img src="assets/g1.jpg" alt="لقاء ثقافي" loading="lazy"><figcaption>لقاء ثقافي</figcaption></button></figure>
+      <figure data-c="meet"><button type="button"><img src="assets/g5.jpg" alt="من ضيوف الديوانية" loading="lazy"><figcaption>من ضيوف الديوانية</figcaption></button></figure>
+      <figure class="w2" data-c="community"><button type="button"><img style="object-position:center 22%" src="assets/honor.jpg" alt="حفل تكريم" loading="lazy"><figcaption>حفل تكريم</figcaption></button></figure>
+      <figure class="w2" data-c="place"><button type="button"><img src="assets/yard.jpg" alt="جلسة الفناء" loading="lazy"><figcaption>جلسة الفناء</figcaption></button></figure>
+    </div>
+  </div>
+</section>
+
+<div class="sadu thin"></div>
+<footer>
+  <div class="wrap">
+    <div>
+      <img class="flogo" src="assets/logo-light.png" alt="مؤسسة ديوانية النصار للتوعية والتمكين التنموي">
+      <p>مؤسسة أهلية في مدينة حوطة سدير، تعمل في التوعية والتمكين التنموي عبر اللقاءات الحوارية والثقافية والمبادرات المجتمعية.</p>
+      <div class="social">
+        <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a>
+        <a href="#" aria-label="واتساب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.5 14.1c-.2.7-1.4 1.3-2 1.3-.5.1-1.1.1-1.8-.1a15 15 0 01-6.3-5.4c-.6-.9-1-1.9-1-2.9 0-1.4.7-2 1-2.4.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.5 2.6 1.6.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4.1.1.1.7-.1 1.4z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h4>عن المؤسسة</h4>
+      <ul><li><a href="about.html">من نحن</a></li><li><a href="index.html#fields">مجالات العمل</a></li><li><a href="index.html#partners">شركاؤنا</a></li></ul>
+    </div>
+    <div>
+      <h4>روابط مهمة</h4>
+      <ul><li><a href="events.html">اللقاءات والمبادرات</a></li><li><a href="gallery.html">معرض الصور</a></li><li><a href="contact.html">اقترح ضيفًا</a></li></ul>
+    </div>
+    <div>
+      <h4>مركز المعرفة</h4>
+      <ul><li><a href="knowledge.html#reports">التقارير</a></li><li><a href="knowledge.html#policies">السياسات واللوائح</a></li><li><a href="knowledge.html#guides">الأدلة</a></li><li><a href="contact.html">تواصل معنا</a></li></ul>
+    </div>
+  </div>
+  <div class="copy">
+    <div class="wrap">
+      <span>© ٢٠٢٦ مؤسسة ديوانية النصار للتوعية والتمكين التنموي. جميع الحقوق محفوظة.</span>
+      <span>ترخيص رقم <span class="num">1100537300</span></span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="#" aria-label="واتساب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.5 14.1c-.2.7-1.4 1.3-2 1.3-.5.1-1.1.1-1.8-.1a15 15 0 01-6.3-5.4c-.6-.9-1-1.9-1-2.9 0-1.4.7-2 1-2.4.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.5 2.6 1.6.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4.1.1.1.7-.1 1.4z"/></svg></a>
+
+<dialog class="lightbox" id="lightbox" aria-label="عرض الصورة">
+  <img alt="">
+  <div class="bar"><button type="button" data-go="-1">السابقة</button><p></p><button type="button" data-go="1">التالية</button></div>
+  <button type="button" class="x" aria-label="إغلاق">×</button>
+</dialog>
+<script>
+document.querySelectorAll('#chips .chip').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('#chips .chip').forEach(function (x) {
+      x.classList.toggle('on', x === b);
+      x.setAttribute('aria-pressed', x === b);
+    });
+    document.querySelectorAll('[data-c]').forEach(function (e) {
+      e.classList.toggle('hide', b.dataset.f !== 'all' && e.dataset.c !== b.dataset.f);
+    });
+  });
+});
+</script>
+<script>
+(function () {
+  var box = document.getElementById('lightbox'), img = box.querySelector('img'), cap = box.querySelector('p'), at = 0;
+  var all = Array.prototype.slice.call(document.querySelectorAll('.gallery figure'));
+  function list() { return all.filter(function (f) { return !f.classList.contains('hide'); }); }
+  function show(i) {
+    var l = list();
+    at = (i + l.length) % l.length;
+    var s = l[at].querySelector('img');
+    img.src = s.src; img.alt = s.alt; cap.textContent = s.alt;
+  }
+  all.forEach(function (f) {
+    f.querySelector('button').addEventListener('click', function () { show(list().indexOf(f)); box.showModal(); });
+  });
+  box.addEventListener('click', function (e) {
+    if (e.target === box || e.target.className === 'x') box.close();
+    else if (e.target.dataset.go) show(at + Number(e.target.dataset.go));
+  });
+  box.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(at + 1);
+    if (e.key === 'ArrowRight') show(at - 1);
+  });
+})();
+</script>
+</body>
+</html>
