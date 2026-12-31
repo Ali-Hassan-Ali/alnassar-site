@@ -9,8 +9,40 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
+<script>
+/* Splash: once per visit. Open index.html?splash to replay it. */
+(function () {
+  var seen = false, replay = /[?&]splash\b/.test(location.search);
+  try { seen = sessionStorage.getItem('splash') === '1'; sessionStorage.setItem('splash', '1'); } catch (e) {}
+  if (replay || (!seen && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    document.documentElement.classList.add('splash-on');
+  }
+})();
+</script>
 </head>
 <body>
+
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="splash-logo">
+    <i class="hand"></i><i class="name"></i>
+    <i class="rule-r"></i><i class="rule-l"></i><i class="tagline"></i><i class="lic-no"></i><i class="feather"></i>
+  </div>
+  <div class="sadu"></div>
+</div>
+<script>
+(function () {
+  var root = document.documentElement, box = document.getElementById('splash');
+  if (!root.classList.contains('splash-on')) { box.remove(); return; }
+  function end() { root.classList.remove('splash-on'); box.remove(); removeEventListener('keydown', end); }
+  function go() { box.classList.add('go'); setTimeout(end, 4500); }
+  var img = new Image();
+  img.onload = go; img.onerror = end; img.src = 'assets/logo.webp';
+  setTimeout(function () { if (!box.classList.contains('go')) end(); }, 2500);
+  box.addEventListener('animationend', function (e) { if (e.target === box) end(); });
+  box.addEventListener('click', end);
+  addEventListener('keydown', end);
+})();
+</script>
 
 <div class="topbar">
   <div class="wrap">
@@ -87,7 +119,7 @@
     </div>
   </div>
 </section>
-<div class="sadu"></div>
+<div class="sadu-line"><div class="sadu"></div></div>
 
 <section class="stats">
   <div class="wrap">
@@ -468,7 +500,7 @@
   </div>
 </section>
 
-<div class="sadu thin"></div>
+<div class="sadu-line"><div class="sadu thin"></div></div>
 <footer>
   <div class="wrap">
     <div>
@@ -515,5 +547,6 @@ document.querySelectorAll('#chips .chip').forEach(function (b) {
   });
 });
 </script>
+<script src="assets/fx.js"></script>
 </body>
 </html>

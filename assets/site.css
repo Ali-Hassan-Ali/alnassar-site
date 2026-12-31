@@ -140,8 +140,8 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .chip{font:500 14px var(--plex);padding:8px 16px;border-radius:30px;border:1px solid var(--sand-2);background:transparent;color:var(--brown);cursor:pointer}
 .chip.on{background:var(--brown);border-color:var(--brown);color:#FFF8EC}
 .events-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-.ev{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
-.ev:hover{transform:translateY(-3px);box-shadow:0 20px 36px -24px rgba(43,26,18,.45)}
+.ev{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s}
+.ev:hover{border-color:var(--sand-2)}
 .ev .im{aspect-ratio:16/10;overflow:hidden;position:relative}
 .ev .im img{width:100%;height:100%;object-fit:cover}
 .ev .cat{position:absolute;top:14px;inset-inline-start:14px;background:rgba(36,26,21,.82);color:#F3E7D2;font-size:12.5px;padding:3px 12px;border-radius:30px}
@@ -422,4 +422,100 @@ footer ul a:hover{color:var(--gold-2)}
 @media (max-width:680px){
   .page-head .heritage{opacity:.16}
   .gallery.full{grid-auto-rows:150px}
+}
+
+/* splash: the feather writes the name, settles above it, and the hand lifts it.
+   Every part is the same picture clipped to its band, so the finished logo is
+   exact. The feather's nib sits at 25% of the width: 75% / -25% puts it on the
+   edge of the name being revealed, so both must keep the same timing. */
+.splash{display:none}
+.splash-on{overflow:hidden}
+.splash-on .splash{position:fixed;inset:0;z-index:100;overflow:hidden;display:grid;place-items:center;background:var(--cream);cursor:pointer}
+.splash-logo{position:relative;width:min(440px,74vw);aspect-ratio:754/523}
+.splash-logo i{position:absolute;inset:0;opacity:0;background:url(logo.webp) center/100% 100% no-repeat}
+.splash .feather{clip-path:polygon(0 0,100% 0,100% 32%,80% 32%,80% 34.7%,0 34.7%);transform-origin:25% 34.6%}
+.splash .name{clip-path:inset(34% 0 48.4% 0)}
+.splash .rule-r{clip-path:inset(51.6% 0 38.4% 83.8%);transform-origin:84% 50%}
+.splash .rule-l{clip-path:inset(51.6% 84.1% 38.4% 0);transform-origin:16% 50%}
+.splash .tagline{clip-path:inset(51.6% 16.2% 38.4% 15.9%)}
+.splash .lic-no{clip-path:inset(61.6% 0 29% 0)}
+.splash .hand{clip-path:inset(71% 0 0 0);transform-origin:50% 100%}
+.splash .sadu{position:absolute;inset-inline:0;bottom:0;clip-path:inset(0 0 0 100%)}
+
+.splash.go{--pen:1.25s cubic-bezier(.45,.1,.45,.95) .35s;animation:splash-out .6s cubic-bezier(.7,0,.3,1) 2.85s forwards}
+.go .feather{animation:splash-in .35s ease-out both,splash-pen var(--pen) backwards,splash-strokes 1.25s linear .35s both,splash-settle .7s cubic-bezier(.3,.9,.3,1) 1.6s forwards}
+.go .name{animation:splash-name var(--pen) both}
+.go .hand{animation:splash-hand .85s cubic-bezier(.2,.8,.25,1) 1.4s both}
+.go .rule-r,.go .rule-l{animation:splash-rule .45s ease-out 2s both}
+.go .tagline{animation:splash-rise .45s ease-out 1.95s both}
+.go .lic-no{animation:splash-rise .45s ease-out 2.15s both}
+.go .sadu{animation:splash-sadu 2.2s cubic-bezier(.4,0,.2,1) .35s both}
+
+@keyframes splash-in{from{opacity:0}to{opacity:1}}
+@keyframes splash-pen{from{translate:75% 7%}to{translate:-25% 7%}}
+@keyframes splash-strokes{0%,100%{transform:rotate(9deg)}14%{transform:translateY(-4%) rotate(5deg)}28%{transform:translateY(2%) rotate(12deg)}42%{transform:translateY(-3%) rotate(6deg)}56%{transform:translateY(2%) rotate(12deg)}70%{transform:translateY(-4%) rotate(5deg)}85%{transform:translateY(3%) rotate(11deg)}}
+@keyframes splash-settle{from{translate:-25% 7%;transform:rotate(9deg)}45%{translate:-9% -9%;transform:rotate(-5deg)}to{translate:0 0;transform:none}}
+@keyframes splash-name{from{opacity:1;clip-path:inset(34% 0 48.4% 100%)}to{opacity:1;clip-path:inset(34% 0 48.4% 0)}}
+@keyframes splash-hand{from{opacity:0;transform:translateY(34%) scale(.88)}40%{opacity:1}to{opacity:1;transform:none}}
+@keyframes splash-rule{from{opacity:1;transform:scaleX(0)}to{opacity:1;transform:none}}
+@keyframes splash-rise{from{opacity:0;transform:translateY(3%)}to{opacity:1;transform:none}}
+@keyframes splash-sadu{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@keyframes splash-out{to{transform:translateY(-100%);visibility:hidden}}
+
+/* quiet motion: lines are drawn, the sadu is woven, photos are uncovered. Text never moves. */
+.eyebrow::after{transition:transform .9s cubic-bezier(.4,0,.2,1)}
+.fx .eyebrow::after{transform:scaleX(0);transform-origin:100% 50%}
+.fx .eyebrow.seen::after{transform:none;transition-delay:.15s}
+
+.sadu-line .sadu{transition:clip-path 1.8s cubic-bezier(.4,0,.2,1)}
+.fx .sadu-line .sadu{clip-path:inset(0 0 0 100%)}
+.fx .sadu-line.seen .sadu{clip-path:inset(0)}
+
+.frame .ph,.about-photos img,.venue img,.article .cover img{transition:clip-path 1.1s cubic-bezier(.6,0,.2,1)}
+.fx .frame .ph,.fx .about-photos img,.fx .venue img,.fx .article .cover img{clip-path:inset(0 0 100% 0)}
+.fx .frame.seen .ph,.fx .about-photos.seen img,.fx .venue.seen img,.fx .article .cover.seen img{clip-path:inset(0)}
+.about-photos.seen img:nth-child(2),.venue.seen img:nth-child(2){transition-delay:.18s}
+.about-photos.seen img:nth-child(3),.venue.seen img:nth-child(3){transition-delay:.34s}
+.venue.seen img:nth-child(4){transition-delay:.5s}
+
+.frame::before{transition:clip-path 1.2s cubic-bezier(.4,0,.2,1) .7s}
+.fx .frame::before{clip-path:inset(0 0 100% 100%)}
+.fx .frame.seen::before{clip-path:inset(0)}
+.frame .tag{transition:opacity .7s ease 1.1s}
+.fx .frame:not(.seen) .tag{opacity:0}
+
+.steps::before{transition:clip-path 1.8s cubic-bezier(.4,0,.2,1)}
+.fx .steps::before{clip-path:inset(0 0 0 100%)}
+.fx .steps.seen::before{clip-path:inset(0)}
+.step .dot{transition:background .5s,color .5s}
+.fx .steps.seen .dot{animation:dot-ink 1.1s ease both}
+.fx .steps.seen .step:nth-child(2) .dot{animation-delay:.45s}
+.fx .steps.seen .step:nth-child(3) .dot{animation-delay:.9s}
+.fx .steps.seen .step:nth-child(4) .dot{animation-delay:1.35s}
+@keyframes dot-ink{40%{background:var(--gold);color:#FFF8EC}}
+
+.timeline li::before{transition:background .5s ease}
+.timeline.seen li::before{background:var(--bronze)}
+.timeline.seen li:nth-child(2)::before{transition-delay:.35s}
+.timeline.seen li:nth-child(3)::before{transition-delay:.7s}
+.timeline.seen li:nth-child(4)::before{transition-delay:1.05s}
+
+/* hover: a gold thread along the edge, and a slow look into the photo */
+.ev .im::after,.field::after{content:"";position:absolute;inset-inline:0;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:100% 50%;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.ev .im::after{bottom:0}
+.field{position:relative}
+.field::after{top:-1px}
+.ev:hover .im::after,.ev:focus-within .im::after,.field:hover::after{transform:none}
+.ev .im img{transition:transform 1.4s cubic-bezier(.2,.6,.2,1)}
+.ev:hover .im img{transform:scale(1.035)}
+.ev .more svg,.btn svg{transition:translate .3s ease}
+.ev:hover .more svg,.btn-primary:hover svg{translate:-4px 0}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-delay:0s!important}
+}
+@media print{
+  .fx *,.fx *::before,.fx *::after{clip-path:none!important}
+  .splash{display:none!important}
 }
